@@ -1,0 +1,25 @@
+/* Enter your custom styles here */
+.appTitle {
+    text-align: center;
+    font-size: 20px !important;
+    font-weight: bold;
+    color: #0064d9 !important;
+}
+
+.appTitle_2 {
+    text-align: center;
+    font-weight: bold;
+    color: #0064d9 !important;
+}
+
+.scrollCont {
+    margin-bottom: 10px;
+}
+.size1 {
+	font-size : 1.5rem;
+}
+@media (max-width:599px) {
+	.size1 {
+		font-size : 1rem;
+    }
+}

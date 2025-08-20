@@ -1,0 +1,130 @@
+<mvc:View controllerName="employeemanagermtaui.controller.EmployeeView"
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:layout="sap.ui.layout"
+    xmlns:u="sap.ui.unified">
+    <Page id="page">
+        <customHeader>
+            <Toolbar>
+                <ToolbarSpacer/>
+                <Title text="{i18n>title}" class="appTitle"/>
+                <core:Icon src="sap-icon://employee" class="size1" color="#0064d9"></core:Icon>
+                <ToolbarSpacer/>
+            </Toolbar>
+        </customHeader>
+        <content>
+            <layout:Grid defaultSpan="L2 M4 S12" width="100%" hSpacing="1" vSpacing="1">
+                <Input id="filterEmpId"        placeholder="Employee ID"/>
+                <Input id="filterFirstName"    placeholder="First Name"/>
+                <Input id="filterLastName"     placeholder="Last Name"/>
+                <Input id="filterEmail"        placeholder="Email"/>
+                <DatePicker id="filterDOB" valueFormat="yyyy-MM-dd" displayFormat="yyyy-MM-dd" placeholder=" Date of Birth"/>
+                <Input id="filterStatus"       placeholder="Employee Status"/>
+                <DatePicker id="filterStatusDate" valueFormat="yyyy-MM-dd" displayFormat="yyyy-MM-dd" placeholder="Status Changed Date"/>
+                <Input id="filterDegree"       placeholder="Degree"/>
+                <Input id="filterUniversity"   placeholder="University"/>
+                <Input id="filterGradYear"     placeholder="Graduation Year"/>
+            </layout:Grid>
+            <HBox class="sapUiSmallMarginTop" justifyContent="Center">
+                <Button text="Search" type="Emphasized" press=".onSearch" class="sapUiTinyMarginEnd" icon="sap-icon://search"/>
+                <Button text="Reset"  type="Reject" press=".onReset" class="sapUiTinyMarginEnd" icon="sap-icon://clear-filter"/>
+                <Button text="Download Template" type="Attention" press=".onDownloadTemplate" class="sapUiTinyMarginEnd" icon="sap-icon://download"/>
+                <Button text="Download Data" type="Accept" press=".onDownloadData" class="sapUiTinyMarginEnd" icon="sap-icon://download-from-cloud"/>
+                <u:FileUploader id="fileUploader" fileType="xlsx,xls" uploadOnChange="false" placeholder="Upload Data" width="300px" class="sapUiTinyMarginEnd" icon="sap-icon://browse-folder"/>
+                <Button text="Upload" id="uploadBtn" press=".onUploadData" type="Emphasized" class="sapUiTinyMarginEnd" icon="sap-icon://upload-to-cloud"/>
+                <Button text="Remove Obsolete Data" press=".onDeleteOldRecords" type="Reject" class="sapUiTinyMarginEnd" icon="sap-icon://delete"/>
+            </HBox>
+            <VBox class="sapUiSmallMarginTop">
+            <ScrollContainer vertical="true" height="350px" class="scrollCont">
+                <Table id="EmployeeTable" items="{path: '/Employee_Details'}" inset="false">
+                    <headerToolbar>
+                        <Toolbar>
+                            <Title text="Employee Details" width="100%" textAlign="Center" class="appTitle_2"/>
+                            <core:Icon src="sap-icon://detail-more" class="size1" color="#0064d9"></core:Icon>
+                        </Toolbar>
+                    </headerToolbar>
+                    <columns>
+                        <Column><Text text="Employee ID" /></Column>
+                        <Column><Text text="First Name" /></Column>
+                        <Column><Text text="Last Name" /></Column>
+                        <Column><Text text="Email" /></Column>
+                        <Column><Text text="Date of Birth" /></Column>
+                        <Column><Text text="Employee Status" /></Column>
+                        <Column><Text text="Status Changed Date" /></Column>
+                        <Column><Text text="Degree" /></Column>
+                        <Column><Text text="University" /></Column>
+                        <Column><Text text="Graduation Year" /></Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem>
+                            <cells>
+                                <Text text="{EMPLOYEE_ID}" />
+                                <Text text="{FIRST_NAME}" />
+                                <Text text="{LAST_NAME}" />
+                                <Text text="{EMAIL}" />
+                                <Text text="{DATE_OF_BIRTH}" />
+                                <Text text="{EMP_STATUS_NAME}" />
+                                <Text text="{STATUS_CHANGED_DATE}" />
+                                <Text text="{DEGREE}" />
+                                <Text text="{UNIVERSITY}" />
+                                <Text text="{GRADUATION_YEAR}" />
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+                </ScrollContainer>
+                <ScrollContainer vertical="true" height="180px">
+                <Table id="UploadLogsTable" visible="false" inset="false" items="{path: 'logsModel>/logs'}">
+                    <headerToolbar>
+                        <Toolbar>
+                            <Title text="Upload Logs" width="100%" textAlign="Center" class="appTitle_2"/>
+                            <core:Icon src="sap-icon://order-status" class="size1" color="#0064d9"></core:Icon>
+                        </Toolbar>
+                    </headerToolbar>
+                    <columns>
+                        <Column><Text text="Employee ID" /></Column>
+                        <Column><Text text="Logged" /></Column>
+                        <Column><Text text="Error" /></Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem>
+                            <cells>
+                                <Text text="{logsModel>EMPLOYEE_ID}" />
+                                <core:Icon src="{= ${logsModel>logged} === 'Yes'?'sap-icon://status-positive':'sap-icon://status-negative'}" color="{= ${logsModel>logged} === 'Yes'?'green':'red'}"></core:Icon>
+                                <Text text="{logsModel>error}" />
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+                </ScrollContainer>
+                <ScrollContainer vertical="true" height="180px">
+                <Table id="deletedLogsTable" visible="false" inset="false" items="{path: 'deletedLogsModel>/logs'}">
+                    <headerToolbar>
+                        <Toolbar>
+                            <Title text="Deleted Records Logs" width="100%" textAlign="Center" class="appTitle_2"/>
+                            <core:Icon src="sap-icon://order-status" class="size1" color="#0064d9"></core:Icon>
+                        </Toolbar>
+                    </headerToolbar>
+                    <columns>
+                        <Column><Text text="Employee ID"/></Column>
+                        <Column><Text text="Status Changed Date"/></Column>
+                        <Column><Text text="Removed"/></Column>
+                        <Column><Text text="Error"/></Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem>
+                            <cells>
+                                <Text text="{deletedLogsModel>EMPLOYEE_ID}"/>
+                                <Text text="{deletedLogsModel>STATUS_CHANGED_DATE}"/>
+                                <core:Icon src="{= ${deletedLogsModel>removed} === 'Yes'?'sap-icon://status-positive':'sap-icon://status-negative'}" color="{= ${deletedLogsModel>removed} === 'Yes'?'green':'red'}"></core:Icon>
+                                <Text text="{deletedLogsModel>error}"/>
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+                </ScrollContainer>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>
